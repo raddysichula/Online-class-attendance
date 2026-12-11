@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}
+Assessment
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>
+        {{ assessment.title }}
+    </h1>
+
+
+    <p>
+        <strong>Course:</strong>
+        {{ assessment.course_name }}
+    </p>
+
+
+    <p>
+        <strong>Type:</strong>
+        {{ assessment.assessment_type }}
+    </p>
+
+
+    <p>
+        <strong>Total Marks:</strong>
+        {{ assessment.total_marks }}
+    </p>
+
+
+    <p>
+        <strong>Deadline:</strong>
+        {{ assessment.deadline }}
+    </p>
+
+
+    <form method="POST"
+          action="{{ url_for(
+              'submit_assessment',
+              assessment_id=assessment.id
+          ) }}">
+
+
+        <label>
+            Your Answer
+        </label>
+
+
+        <textarea
+            name="answer"
+            rows="15"
+            required
+            placeholder="Enter your answer here..."
+        ></textarea>
+
+
+        <button class="btn"
+                type="submit">
+
+            Submit Assessment
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Registration
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card" style="max-width: 700px; margin: 40px auto;">
+
+        <h1>Create Student Account</h1>
+
+        <form method="POST"
+              action="{{ url_for('register') }}"
+              onsubmit="return checkPasswords()">
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+
+            <label>Student ID</label>
+            <input type="text" name="student_id" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Phone</label>
+            <input type="text" name="phone">
+
+            <label>Programme</label>
+            <input type="text" name="programme" placeholder="ICT" required>
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" id="password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirm_password" required>
+
+            <button class="btn" type="submit">
+                Create Account
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

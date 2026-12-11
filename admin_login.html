@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+Administrator Login
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Administrator Login</h1>
+
+    <form method="POST"
+          action="{{ url_for('admin_login') }}">
+
+        <label>Username</label>
+
+        <input type="text"
+               name="username"
+               required>
+
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               required>
+
+
+        <button class="btn"
+                type="submit">
+
+            Login
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

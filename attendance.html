@@ -1,0 +1,90 @@
+
+
+<div class="container">
+
+    <h1>Class Attendance</h1>
+
+
+    <form method="POST"
+          action="{{ url_for('attendance') }}">
+
+
+        <label>Select Course</label>
+
+
+        <select name="course_id"
+                required>
+
+            <option value="">
+                Select Course
+            </option>
+
+
+            {% for course in courses %}
+
+                <option value="{{ course.id }}">
+
+                    {{ course.course_code }}
+                    -
+                    {{ course.course_name }}
+
+                </option>
+
+            
+
+        </select>
+
+
+        <button class="btn"
+                type="submit">
+
+            Mark Attendance
+
+        </button>
+
+    </form>
+
+
+    <h2>My Attendance</h2>
+
+
+    <table>
+
+        <tr>
+
+            <th>Course</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+
+        </tr>
+
+
+
+
+        <tr>
+
+            <td>
+                {{ record.course_name }}
+            </td>
+
+            <td>
+                {{ record.date }}
+            </td>
+
+            <td>
+                {{ record.time }}
+            </td>
+
+            <td>
+                {{ record.status }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+

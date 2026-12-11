@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Welcome, {{ student.full_name }}</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Student ID</h2>
+            <h1>{{ student.student_id }}</h1>
+        </div>
+
+        <div class="card">
+            <h2>Programme</h2>
+            <h1>{{ student.programme }}</h1>
+        </div>
+
+        <div class="card">
+            <h2>Attendance</h2>
+            <h1>{{ attendance_count }}</h1>
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>My Courses</h2>
+            <ul>
+                {% for course in courses %}
+                    <li>{{ course.course_name }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Upcoming Assessments</h2>
+            <ul>
+                {% for assessment in assessments %}
+                    <li>{{ assessment.title }} - {{ assessment.course_name }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

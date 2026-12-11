@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>Welcome to Online Class System</h1>
+
+    <p>
+        Learn, attend classes, access materials,
+        take quizzes and submit assessments online.
+    </p>
+
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+
+        <a href="{{ url_for('register') }}"
+           class="btn">
+            Create Account
+        </a>
+
+        <a href="{{ url_for('login') }}"
+           class="btn">
+            Student Login
+        </a>
+
+        {% if session.get('student_id') %}
+            <a href="{{ url_for('dashboard') }}"
+               class="btn">
+                Go to Dashboard
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<div class="cards">
+
+    <div class="card">
+
+        <h2>Artificial Intelligence</h2>
+
+        <p>
+            Learn AI concepts and technologies.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Mobile Networks</h2>
+
+        <p>
+            Study modern mobile communication networks.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Cloud Computing</h2>
+
+        <p>
+            Learn cloud technologies and services.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>MIS</h2>
+
+        <p>
+            Learn Management Information Systems.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Software Engineering</h2>
+
+        <p>
+            Learn software development methodologies.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+Quizzes
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Online Quizzes</h1>
+
+
+    {% if quizzes %}
+
+        {% for quiz in quizzes %}
+
+            <div class="card">
+
+                <h2>
+                    {{ quiz.title }}
+                </h2>
+
+                <p>
+                    Course:
+                    {{ quiz.course_name }}
+                </p>
+
+                <p>
+                    Duration:
+                    {{ quiz.duration }} minutes
+                </p>
+
+
+                <a class="btn"
+                   href="{{ url_for(
+                       'take_quiz',
+                       quiz_id=quiz.id
+                   ) }}">
+
+                    Start Quiz
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <p>
+            No quizzes available.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

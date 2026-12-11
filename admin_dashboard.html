@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Administrator Dashboard</h1>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h2>Students</h2>
+
+            <h1>
+                {{ students }}
+            </h1>
+
+            <a class="btn"
+               href="{{ url_for('admin_students') }}">
+
+                Manage Students
+
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Courses</h2>
+
+            <h1>
+                {{ courses }}
+            </h1>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Materials</h2>
+
+            <h1>
+                {{ materials }}
+            </h1>
+
+            <a class="btn"
+               href="{{ url_for('admin_materials') }}">
+
+                Manage Materials
+
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Assessments</h2>
+
+            <h1>
+                {{ assessments }}
+            </h1>
+
+            <a class="btn"
+               href="{{ url_for('admin_assessments') }}">
+
+                Manage Assessments
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

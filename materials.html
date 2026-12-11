@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}
+Study Materials
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Study Materials</h1>
+
+
+    {% if materials %}
+
+        {% for material in materials %}
+
+            <div class="card">
+
+                <h2>
+                    {{ material.title }}
+                </h2>
+
+                <p>
+                    <strong>Course:</strong>
+                    {{ material.course_name }}
+                </p>
+
+                <p>
+                    {{ material.description }}
+                </p>
+
+
+                <a class="btn"
+                   href="{{ url_for(
+                       'download_material',
+                       filename=material.file_path
+                   ) }}">
+
+                    Download Material
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <p>
+            No materials available.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

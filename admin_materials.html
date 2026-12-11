@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}
+Manage Materials
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Upload Study Material</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h2>Total Materials</h2>
+            <h1>{{ materials|length }}</h1>
+        </div>
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          action="{{ url_for('admin_materials') }}">
+
+        <label>Course</label>
+        <select name="course_id" required>
+            <option value="">Select Course</option>
+            {% for course in courses %}
+                <option value="{{ course.id }}">
+                    {{ course.course_code }} - {{ course.course_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Material Title</label>
+        <input type="text" name="title" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="5"></textarea>
+
+        <label>Select File</label>
+        <input type="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" required>
+
+        <button class="btn" type="submit">Upload Material</button>
+    </form>
+
+    <h2>Uploaded Materials</h2>
+
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Title</th>
+            <th>File</th>
+        </tr>
+
+        {% for material in materials %}
+        <tr>
+            <td>{{ material.course_name }}</td>
+            <td>{{ material.title }}</td>
+            <td>{{ material.file_path }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock %}
